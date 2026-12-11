@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  The share image (public/og/site.png), 1200 × 630. Keep its eyebrow and headline the same as
+  the home page hero. After changing either, re-render from the repo root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+    --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/public/og/site.png" \
+    "file://$PWD/scripts/og.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Newsreader';
+        src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2')
+          format('woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background-color: oklch(97.5% 0.008 80);
+        background-image:
+          radial-gradient(ellipse 70% 60% at 18% 0%, oklch(96% 0.015 295) 0%, transparent 70%),
+          radial-gradient(ellipse 60% 55% at 88% 12%, oklch(96.5% 0.012 195) 0%, transparent 70%);
+        color: oklch(27% 0.035 250);
+        box-sizing: border-box;
+        padding: 88px 88px 0;
+        position: relative;
+      }
+      .eyebrow {
+        font-family: 'Inter', sans-serif;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: oklch(45% 0.03 250);
+        margin: 0;
+      }
+      h1 {
+        font-family: 'Newsreader', serif;
+        font-weight: 400;
+        font-size: 92px;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+        margin: 26px 0 0;
+        max-width: 960px;
+      }
+      footer {
+        position: absolute;
+        left: 88px;
+        right: 88px;
+        bottom: 62px;
+        border-top: 1px solid oklch(88% 0.012 230);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .site {
+        font-family: 'Newsreader', serif;
+        font-size: 26px;
+      }
+      .tag {
+        font-family: 'Inter', sans-serif;
+        font-size: 18px;
+        color: oklch(45% 0.03 250);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="eyebrow">Edson Ayllon · Product Manager</p>
+    <h1>I grow products people trust with their money.</h1>
+    <footer>
+      <span class="site">edsonayllon.com</span>
+      <span class="tag">Product manager who still builds · Founder, Ayllon Labs</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+---
+import type { PersonalProduct } from '../content/site';
+
+interface Props {
+  app: PersonalProduct;
+}
+
+// Every app ends in one row of store controls of the same height and corner, so the grid
+// keeps one beat: Apple's badges, Meta's (drawn to match Apple's, since Meta publishes
+// none), or for apps sold from their own sites, a button of the same shape.
+const { app } = Astro.props;
+const store = app.platform === 'mac' ? 'Mac App Store' : 'App Store';
+const badge = app.platform === 'mac' ? '/projects/mac-app-store-badge.svg' : '/projects/app-store-badge.svg';
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  {
+    app.appStore && (
+      <a href={app.appStore} target="_blank" rel="noopener" class="shrink-0">
+        <img src={badge} alt={`Download ${app.name} on the ${store}`} height="36" class="h-9 w-auto" loading="lazy" />
+      </a>
+    )
+  }
+  {
+    app.quest && (
+      <a href={app.quest} target="_blank" rel="noopener" class="shrink-0">
+        <img
+          src="/projects/meta-quest-badge.svg"
+          alt={`Get ${app.name} on Meta Quest from the Meta Horizon Store`}
+          height="36"
+          class="h-9 w-auto"
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+  {
+    app.direct && (
+      <a
+        href={app.href}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex h-9 shrink-0 items-center rounded-[7.5px] border border-ink px-4 font-sans text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-pearl"
+      >
+        Download for Mac
+      </a>
+    )
+  }
+</div>

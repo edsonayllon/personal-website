@@ -5,21 +5,21 @@ import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 <CaseStudyLayout
   slug="chamber"
   title="Repositioning a four-year-old investment platform for the AI era"
-  description="How I led the rebrand from dHEDGE to Chamber and the pivot to AI-managed vaults — growing monthly visitors 73% and capturing $3.4M in annualized revenue."
+  description="How I owned the rebrand from dHEDGE to Chamber and the pivot to AI-managed vaults, growing monthly active users 73%, while closing a fee gap that grew monthly revenue ~7x to $3.4M annualized."
   role="Senior Product Manager, Chamber"
   timeframe="Jan 2024 – Apr 2026"
   metrics={[
-    { value: '+73%', label: 'Monthly visitors after relaunch' },
-    { value: '$3.4M', label: 'Annualized revenue from pricing' },
-    { value: '$125M+', label: 'Concurrent user deposits' },
+    { value: '+73%', label: 'Monthly active users after the rebrand' },
+    { value: '~7x', label: 'Monthly revenue growth, to $3.4M annualized' },
+    { value: '$125M+', label: 'Assets under management at the peak' },
   ]}
 >
   <h2>Context</h2>
   <p>
     dHEDGE was a consumer investment platform that had been live since 2020 — four years of
     continuous operation with zero security incidents, real user deposits, and a mature product.
-    I led product there across three roles, finishing as Senior Product Manager with a cross-functional
-    team of 10 engineers and designers.
+    I worked there across three roles, from frontend engineer to Senior Product Manager, working
+    with a team of 10 engineers and designers.
   </p>
   <p>
     By 2024 the platform was solid but the story wasn't. The category it launched into had grown
@@ -45,36 +45,40 @@ import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
   </p>
   <h3>Pivot the product to AI vaults</h3>
   <p>
-    The relaunch wasn't a fresh coat of paint. Working from first principles and user research,
-    my team redesigned the core product around AI-managed vaults with built-in safeguards —
-    the features that ultimately attracted over <strong>$125M in concurrent user deposits</strong>.
+    The relaunch wasn't a fresh coat of paint. The vaults already had smart-contract-level guards
+    that constrained what any manager could do, human or not. Working from first principles, I
+    saw that those guards already answered most of the fears people have about letting AI manage
+    money, and built the AI pivot on top of them.
   </p>
   <h3>Make the platform something AI could trade through</h3>
   <p>
     AI-managed vaults only matter if an AI agent can actually operate them. I led the effort to
     build an <strong>MCP server</strong> that let investment managers route trades through AI —
     exposing the platform's vault and trading actions as tools an agent could call directly,
-    with the same permission and safeguard rules that governed the UI. That turned "AI-managed"
+    inside the same smart-contract guards that constrain every manager. That turned "AI-managed"
     from a positioning claim into an interface managers could point their own models at.
   </p>
   <h3>Borrow distribution instead of buying it</h3>
   <p>
-    A rebrand launch lives or dies on reach. Rather than buying attention, I secured
-    co-promotion from the major ecosystems our users already trusted — the Ethereum Foundation,
-    the Arbitrum Foundation, Coinbase's Base, and several partner products — so the announcement
-    arrived through credible channels on day one.
+    A rebrand launch lives or dies on reach. Rather than buying attention, I recruited
+    <strong>10 organizations</strong>, including Coinbase's Base, Arbitrum, Chainlink, and Pyth,
+    to co-promote it. Each one got a demo of its own integration, used through Chamber's AI
+    interface, so the announcement arrived through channels our users already trusted.
   </p>
-  <h3>Own the pricing</h3>
+  <h3>Close the fee gap</h3>
   <p>
-    Alongside the relaunch I refined product features and pricing strategy so the platform
-    captured value from the deposits it managed — moving revenue from incidental to designed.
+    In the same role I benchmarked competitors' fee structures from public market data and
+    found a gap on the leveraged products. I wrote the spec for redemption fees and groomed it
+    with the contracts team, who built it.
   </p>
 
   <h2>Outcome</h2>
   <ul>
-    <li>Monthly visitors grew <strong>73%</strong> following the rebrand and relaunch.</li>
-    <li>Pricing strategy captured <strong>$3.4M in annualized revenue</strong> from deposits.</li>
-    <li>Product features attracted over <strong>$125M in concurrent user deposits</strong>.</li>
+    <li>Monthly active users grew <strong>73%</strong> following the rebrand and relaunch.</li>
+    <li>
+      Monthly revenue grew <strong>~7x</strong>, to <strong>$3.4M annualized</strong>, once the
+      fee gap closed.
+    </li>
     <li>
       Shipped an <strong>MCP server</strong> giving investment managers a way to route trades
       through AI agents.
