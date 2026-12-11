@@ -1,0 +1,30 @@
+---
+import type { PersonalProduct } from '../content/site';
+import StoreLinks from './StoreLinks.astro';
+
+interface Props {
+  app: PersonalProduct;
+}
+
+// Hierarchy inside a card: the app's icon and its pitch line lead; the name, what it is,
+// and how it's built follow; the store row closes every card on the same line.
+const { app } = Astro.props;
+---
+
+<article class="flex flex-col border-t border-hairline pt-6">
+  <div class="flex items-center gap-4">
+    <img src={app.icon} alt="" width="56" height="56" class="size-14 rounded-[22%]" loading="lazy" />
+    <div class="min-w-0">
+      <h4 class="font-sans text-base font-medium text-ink">{app.name}</h4>
+      <a href={app.href} target="_blank" rel="noopener" class="font-sans text-xs text-ink-mute hover:text-ink">
+        {app.domain} ↗
+      </a>
+    </div>
+  </div>
+  <p class="mt-6 font-serif text-xl leading-snug text-balance text-ink">{app.headline}</p>
+  <p class="mt-3 font-sans text-sm leading-relaxed text-ink-soft">{app.description}</p>
+  <p class="mt-4 font-sans text-xs text-lavender">{app.note}</p>
+  <div class="mt-auto pt-6">
+    <StoreLinks app={app} />
+  </div>
+</article>

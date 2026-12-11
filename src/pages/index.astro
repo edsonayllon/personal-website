@@ -4,6 +4,8 @@ import Section from '../components/Section.astro';
 import MetricStat from '../components/MetricStat.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedApp from '../components/FeaturedApp.astro';
+import AppCard from '../components/AppCard.astro';
 import {
   site,
   socials,
@@ -12,18 +14,28 @@ import {
   caseStudies,
   professionalProducts,
   personalProducts,
+  ayllonLabs,
   experience,
 } from '../content/site';
+
+// One app is shown large (the one with measured results); the rest fill the grid.
+const featured = personalProducts.find((p) => p.featured)!;
+const rest = personalProducts.filter((p) => p !== featured);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Senior Product Manager',
+  jobTitle: 'Product Manager',
   description: site.description,
   email: `mailto:${site.email}`,
   url: site.url,
   sameAs: socials.map((s) => s.href),
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Ayllon Labs',
+    url: ayllonLabs.href,
+  },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'The Pennsylvania State University',
@@ -37,15 +49,18 @@ const jsonLd = {
   <!-- Hero -->
   <section class="wash-hero">
     <div class="mx-auto max-w-5xl px-6 pb-16 pt-24 md:pb-24 md:pt-36">
-      <p class="eyebrow">Edson Ayllon · Senior Product Manager</p>
+      <!-- Written for a hiring manager. One proof (the AUM arc), then the difference (he builds),
+           then what they get. The ledger below carries the other numbers. -->
+      <p class="eyebrow">Edson Ayllon · Product Manager</p>
       <h1 class="mt-6 max-w-4xl font-serif text-display text-balance text-ink md:text-display-lg">
-        I build financial products people trust with real money.
+        I grow products people trust with their money.
       </h1>
       <p class="mt-8 max-w-2xl font-serif text-lead text-ink-soft">
-        Product leader with an engineering edge. Eight years across product and engineering, the
-        last five shipping consumer financial products end to end — strategy, pricing, launches,
-        and growth — most recently leading a cross-functional team of 10 as Senior Product Manager
-        at Chamber. I started as a frontend engineer, and I still ship.
+        At Chamber I worked with a team of 10 engineers and designers, growing assets under
+        management from a $9M bear-market low to $125M+. I started as a frontend engineer and I
+        still build: in 2026 I founded Ayllon Labs and shipped ten apps on my own with Claude Code.
+        Bring me a problem and I’ll take it from user interviews to launch, and build the first
+        version myself.
       </p>
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <a href="#work" class="btn btn-primary">View my work</a>
@@ -85,9 +100,9 @@ const jsonLd = {
     </ol>
   </Section>
 
-  <!-- Live products -->
+  <!-- Live products: Chamber and its brands. Shorter and more established, so it comes first. -->
   <Section id="projects" eyebrow="Proof of shipping" title="Live products">
-    <h3 class="eyebrow">As product leader</h3>
+    <h3 class="eyebrow">Chamber and its brands · as product manager</h3>
     <div class="mt-5 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
       {
         professionalProducts.map((p) => (
@@ -100,24 +115,32 @@ const jsonLd = {
         ))
       }
     </div>
-    <h3 class="eyebrow mt-14">As independent builder — five AI apps, 2026</h3>
-    <div class="mt-5 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
-      {
-        personalProducts.map((p) => (
-          <ProjectCard
-            name={p.name}
-            href={p.href}
-            domain={p.domain}
-            description={p.description}
-            note={p.note}
-            icon={p.icon}
-            appStore={'appStore' in p ? p.appStore : undefined}
-            platform={'platform' in p ? p.platform : undefined}
-          />
-        ))
-      }
+  </Section>
+
+  <!-- Ayllon Labs -->
+  <Section
+    id="ayllon-labs"
+    eyebrow="My company · Founder"
+    title={ayllonLabs.name}
+    icon="/projects/ayllon-labs-mark.svg"
+  >
+    <p class="max-w-2xl font-serif text-lead text-ink-soft">
+      My solo studio for consumer apps and games. I started shipping in May 2026, the first apps
+      went live that July, and I incorporated it as an LLC in November. Each app goes from idea
+      and design to code and launch under it.
+    </p>
+    <p class="mt-6 font-sans text-sm">
+      <a href={ayllonLabs.href} target="_blank" rel="noopener" class="link">{ayllonLabs.domain} ↗</a>
+    </p>
+
+    <h3 class="eyebrow mt-16">{personalProducts.length} apps and games, live</h3>
+    <div class="mt-5">
+      <FeaturedApp app={featured} />
     </div>
-    <p class="mt-8 font-sans text-sm text-ink-mute">
+    <div class="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3">
+      {rest.map((app) => <AppCard app={app} />)}
+    </div>
+    <p class="mt-14 font-sans text-sm text-ink-mute">
       How and why I built the first four →
       <a href="/work/ai-apps" class="link">read the case study</a>.
     </p>

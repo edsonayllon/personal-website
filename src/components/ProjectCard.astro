@@ -1,48 +1,21 @@
 ---
+// A product led at a company (Chamber and its brands). Independent apps use AppCard.
 interface Props {
   name: string;
   href: string;
   domain: string;
   description: string;
-  note?: string;
-  icon?: string;
-  appStore?: string;
-  // Mac apps get the "Mac App Store" badge, per Apple's badge guidelines.
-  platform?: 'mac';
-  status?: string;
 }
 
-const { name, href, domain, description, note, icon, appStore, platform, status } = Astro.props;
-const store = platform === 'mac' ? 'Mac App Store' : 'App Store';
-const badge = platform === 'mac' ? '/projects/mac-app-store-badge.svg' : '/projects/app-store-badge.svg';
+const { name, href, domain, description } = Astro.props;
 ---
 
 <div class="flex flex-col border-t border-hairline pt-5">
-  <div class="flex items-center gap-3">
-    {icon && <img src={icon} alt="" width="40" height="40" class="size-10 rounded-xs" loading="lazy" />}
-    <div>
-      <h3 class="font-serif text-lg text-ink">{name}</h3>
-      {note && <p class="font-sans text-xs text-lavender">{note}</p>}
-    </div>
-  </div>
+  <h3 class="font-serif text-lg text-ink">{name}</h3>
   <p class="mt-4 font-sans text-sm leading-relaxed text-ink-soft">{description}</p>
-  <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 font-sans text-sm">
+  <div class="mt-auto pt-5 font-sans text-sm">
     <a href={href} target="_blank" rel="noopener" class="link">
       {domain} ↗
     </a>
-    {
-      appStore && (
-        <a href={appStore} target="_blank" rel="noopener" class="shrink-0">
-          <img src={badge} alt={`Download ${name} on the ${store}`} height="36" class="h-9 w-auto" loading="lazy" />
-        </a>
-      )
-    }
-    {
-      !appStore && status && (
-        <span class="inline-flex h-9 shrink-0 items-center rounded-[7.5px] border border-dashed border-hairline-strong px-3 text-xs text-ink-soft">
-          {status}
-        </span>
-      )
-    }
   </div>
 </div>
